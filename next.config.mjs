@@ -10,8 +10,13 @@ if (!process.env.VELITE_STARTED && (isDev || isBuild)) {
 
 const withNextIntl = createNextIntlPlugin();
 
+// Hosts other than localhost that may load `next dev`'s scripts and hot reload, comma-separated
+// (for example a remote test machine's name). Only used by the dev server.
+const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS || '').split(',').map((host) => host.trim()).filter(Boolean);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    allowedDevOrigins,
     async headers() {
         return [
             {
