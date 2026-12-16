@@ -4,9 +4,8 @@
   "private": true,
   "packageManager": "pnpm@11.16.0",
   "scripts": {
-    "dev": "velite --watch & next dev --turbopack",
+    "dev": "next dev --turbopack",
     "watch": "velite --watch",
-    "turbopack": "next dev --turbopack",
     "prebuild": "velite --clean",
     "build": "next build",
     "start": "next start",

@@ -1,6 +1,7 @@
 import createNextIntlPlugin from 'next-intl/plugin';
 
-const isDev = process.argv.indexOf('dev') !== -1
+// Next.js 16 loads this file in a process that doesn't get the `dev` argument.
+const isDev = process.env.NODE_ENV === 'development'
 const isBuild = process.argv.indexOf('build') !== -1
 if (!process.env.VELITE_STARTED && (isDev || isBuild)) {
   process.env.VELITE_STARTED = '1'
